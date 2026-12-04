@@ -41,8 +41,12 @@ Odometry:
       max_match_cov: 100.0
 
   mappoint:
-    type: NoKeypointSelector
+    type: MappingPointSelector
     args:
+      device: *device
+      max_depth: 5.0
+      max_depth_cov: 0.005
+      mask_width: 32
 
   frontend:
     type: CUDAGraph_FlowFormerCovFrontend
